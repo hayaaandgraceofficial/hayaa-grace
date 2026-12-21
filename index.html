@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,7 +27,7 @@
             <a href="#contact">Contact</a>
         </nav>
 
-        <button class="cart-button" onclick="openCart()">
+        <button type="button" class="cart-button" onclick="openCart()">
             🛒 Cart <span id="cart-count">0</span>
         </button>
 
@@ -80,9 +81,7 @@
             Explore our collection of elegant and comfortable khimars.
         </p>
 
-
         <div class="products">
-
 
             <!-- PRODUCT 1 -->
             <div class="product-card">
@@ -93,9 +92,7 @@
 
                 <div class="product-info">
 
-                    <h3>
-                        Classic Black Khimar
-                    </h3>
+                    <h3>Classic Black Khimar</h3>
 
                     <p class="product-description">
                         A simple and elegant everyday khimar.
@@ -103,11 +100,10 @@
 
                     <div class="product-bottom">
 
-                        <strong>
-                            Rs 650
-                        </strong>
+                        <strong>Rs 650</strong>
 
-                        <button onclick="addToCart('Classic Black Khimar', 650)">
+                        <button type="button"
+                            onclick="addToCart('Classic Black Khimar', 650)">
                             Add to Cart
                         </button>
 
@@ -127,9 +123,7 @@
 
                 <div class="product-info">
 
-                    <h3>
-                        Rose Khimar
-                    </h3>
+                    <h3>Rose Khimar</h3>
 
                     <p class="product-description">
                         Soft, elegant and perfect for everyday wear.
@@ -137,11 +131,10 @@
 
                     <div class="product-bottom">
 
-                        <strong>
-                            Rs 750
-                        </strong>
+                        <strong>Rs 750</strong>
 
-                        <button onclick="addToCart('Rose Khimar', 750)">
+                        <button type="button"
+                            onclick="addToCart('Rose Khimar', 750)">
                             Add to Cart
                         </button>
 
@@ -161,9 +154,7 @@
 
                 <div class="product-info">
 
-                    <h3>
-                        Sand Khimar
-                    </h3>
+                    <h3>Sand Khimar</h3>
 
                     <p class="product-description">
                         A beautiful neutral shade for any outfit.
@@ -171,11 +162,10 @@
 
                     <div class="product-bottom">
 
-                        <strong>
-                            Rs 700
-                        </strong>
+                        <strong>Rs 700</strong>
 
-                        <button onclick="addToCart('Sand Khimar', 700)">
+                        <button type="button"
+                            onclick="addToCart('Sand Khimar', 700)">
                             Add to Cart
                         </button>
 
@@ -195,9 +185,7 @@
 
                 <div class="product-info">
 
-                    <h3>
-                        Olive Khimar
-                    </h3>
+                    <h3>Olive Khimar</h3>
 
                     <p class="product-description">
                         A stylish modest khimar with a natural tone.
@@ -205,11 +193,10 @@
 
                     <div class="product-bottom">
 
-                        <strong>
-                            Rs 750
-                        </strong>
+                        <strong>Rs 750</strong>
 
-                        <button onclick="addToCart('Olive Khimar', 750)">
+                        <button type="button"
+                            onclick="addToCart('Olive Khimar', 750)">
                             Add to Cart
                         </button>
 
@@ -229,9 +216,7 @@
 
                 <div class="product-info">
 
-                    <h3>
-                        Blue Khimar
-                    </h3>
+                    <h3>Blue Khimar</h3>
 
                     <p class="product-description">
                         A stylish modest khimar with a cool colour.
@@ -239,11 +224,10 @@
 
                     <div class="product-bottom">
 
-                        <strong>
-                            Rs 750
-                        </strong>
+                        <strong>Rs 750</strong>
 
-                        <button onclick="addToCart('Blue Khimar', 750)">
+                        <button type="button"
+                            onclick="addToCart('Blue Khimar', 750)">
                             Add to Cart
                         </button>
 
@@ -252,7 +236,6 @@
                 </div>
 
             </div>
-
 
         </div>
 
@@ -290,23 +273,15 @@
 
             <span>🌸</span>
 
-            <h3>
-                Modesty
-            </h3>
+            <h3>Modesty</h3>
 
-            <p>
-                Beautifully simple.
-            </p>
+            <p>Beautifully simple.</p>
 
             <span>✨</span>
 
-            <h3>
-                Elegance
-            </h3>
+            <h3>Elegance</h3>
 
-            <p>
-                Designed with grace.
-            </p>
+            <p>Designed with grace.</p>
 
         </div>
 
@@ -332,6 +307,7 @@
         <a
             href="https://wa.me/23058220949"
             target="_blank"
+            rel="noopener noreferrer"
             class="whatsapp-button">
 
             💬 WhatsApp Us
@@ -341,241 +317,299 @@
     </section>
 
 
+    <!-- SHOPPING CART -->
+    <div
+        id="cart-overlay"
+        class="cart-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart">
 
-<!-- SHOPPING CART -->
-<div id="cart-overlay" class="cart-overlay">
+        <div class="cart">
 
-    <div class="cart">
+            <button type="button"
+                class="close-cart"
+                onclick="closeCart()">
+                ×
+            </button>
 
-        <button class="close-cart" onclick="closeCart()">
-            ×
-        </button>
+            <h2>Your Shopping Cart 🛍️</h2>
 
-        <h2>Your Shopping Cart 🛍️</h2>
+            <div id="cart-items">
+                <p class="empty-cart">Your cart is empty.</p>
+            </div>
 
-        <div id="cart-items">
-            <p class="empty-cart">Your cart is empty.</p>
+            <div class="cart-total">
+
+                <strong>Total:</strong>
+
+                <strong id="cart-total">Rs 0</strong>
+
+            </div>
+
+            <button type="button"
+                class="checkout-button"
+                onclick="openCheckout()">
+
+                Proceed to Checkout
+
+            </button>
+
         </div>
-
-        <div class="cart-total">
-            <strong>Total:</strong>
-            <strong id="cart-total">Rs 0</strong>
-        </div>
-
-        <button
-            class="checkout-button"
-            onclick="openCheckout()">
-            Proceed to Checkout
-        </button>
 
     </div>
 
-</div>
 
-<!-- CART POPUP -->
-<div id="checkout-overlay" class="checkout-overlay">
+    <!-- CHECKOUT -->
+    <div
+        id="checkout-overlay"
+        class="checkout-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Checkout">
+
+        <div class="checkout-box">
+
+            <button type="button"
+                class="close-checkout"
+                onclick="closeCheckout()">
+                ×
+            </button>
+
+            <h2>Checkout 🛍️</h2>
+
+            <p class="checkout-subtitle">
+                Complete your order below.
+            </p>
 
 
-    <div class="checkout-box">
+            <!-- CUSTOMER DETAILS -->
+            <div class="checkout-section">
 
-        <button
-            class="close-checkout"
-            onclick="closeCheckout()">
-            ×
-        </button>
+                <h3>Customer Details</h3>
 
-        <h2>Checkout 🛍️</h2>
+                <div class="checkout-field">
 
-        <p class="checkout-subtitle">
-            Complete your order below.
-        </p>
+                    <label for="customer-name">
+                        Full Name
+                    </label>
 
-        <div class="checkout-section">
+                    <input
+                        type="text"
+                        id="customer-name"
+                        name="customer-name"
+                        autocomplete="name"
+                        placeholder="Enter your full name"
+                        required>
 
-            <h3>Customer Details</h3>
+                </div>
 
-            <div class="checkout-field">
-                <label for="customer-name">
-                    Full Name
-                </label>
 
-                <input
-                    type="text"
-                    id="customer-name"
-                    placeholder="Enter your full name">
+                <div class="checkout-field">
+
+                    <label for="customer-phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        name="customer-phone"
+                        autocomplete="tel"
+                        placeholder="Enter your phone number"
+                        required>
+
+                </div>
+
+
+                <div class="checkout-field">
+
+                    <label for="customer-address">
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        id="customer-address"
+                        name="customer-address"
+                        autocomplete="street-address"
+                        placeholder="Enter your delivery address"
+                        required></textarea>
+
+                </div>
+
             </div>
 
-            <div class="checkout-field">
-                <label for="customer-phone">
-                    Phone Number
-                </label>
 
-                <input
-                    type="tel"
-                    id="customer-phone"
-                    placeholder="Enter your phone number">
+            <!-- PAYMENT METHOD -->
+            <div class="checkout-section">
+
+                <h3>Payment Method</h3>
+
+                <p class="payment-notice">
+                    Online payments are coming soon.
+                    For now, please choose Pay on Arrival.
+                </p>
+
+                <div class="payment-options">
+
+
+                    <!-- CARD -->
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card"
+                            disabled>
+
+                        <div class="payment-option-content">
+
+                            <span class="payment-option-title">
+                                💳 Card
+                            </span>
+
+                            <span class="payment-option-description">
+                                Visa / Mastercard / Amex
+                            </span>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- PAYPAL -->
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="paypal"
+                            disabled>
+
+                        <div class="payment-option-content">
+
+                            <span class="payment-option-title">
+                                🅿️ PayPal
+                            </span>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- GOOGLE PAY -->
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="googlepay"
+                            disabled>
+
+                        <div class="payment-option-content">
+
+                            <span class="payment-option-title">
+                                G Google Pay
+                            </span>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- APPLE PAY -->
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="applepay"
+                            disabled>
+
+                        <div class="payment-option-content">
+
+                            <span class="payment-option-title">
+                                 Apple Pay
+                            </span>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- PAY ON ARRIVAL -->
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="arrival">
+
+                        <div class="payment-option-content">
+
+                            <span class="payment-option-title">
+                                💵 Pay on Arrival
+                            </span>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
             </div>
 
-            <div class="checkout-field">
-                <label for="customer-address">
-                    Delivery Address
-                </label>
 
-                <textarea
-                    id="customer-address"
-                    placeholder="Enter your delivery address"></textarea>
+            <!-- ORDER SUMMARY -->
+            <div class="checkout-section">
+
+                <h3>Order Summary</h3>
+
+                <div
+                    id="checkout-summary"
+                    class="checkout-summary">
+                </div>
+
+                <div class="checkout-total-row">
+
+                    <span>Total</span>
+
+                    <span
+                        id="checkout-total"
+                        class="checkout-total">
+                        Rs 0
+                    </span>
+
+                </div>
+
             </div>
+
+
+            <!-- PLACE ORDER -->
+            <button type="button"
+                class="place-order-button"
+                onclick="placeOrder()">
+
+                Place Order
+
+            </button>
+
+            <p class="secure-note">
+                🔒 Your information is kept private.
+            </p>
 
         </div>
-
-
-        <div class="checkout-section">
-
-            <h3>Payment Method</h3>
-
-            <div class="payment-options">
-
-                <label class="payment-option">
-
-                    <input
-                        type="radio"
-                        name="payment"
-                        value="card">
-
-                    <div class="payment-option-content">
-
-                        <span class="payment-option-title">
-                            💳 Card
-                        </span>
-
-                        <span class="payment-option-description">
-                            Visa / Mastercard / Amex
-                        </span>
-
-                    </div>
-
-                </label>
-
-
-                <label class="payment-option">
-
-                    <input
-                        type="radio"
-                        name="payment"
-                        value="paypal">
-
-                    <div class="payment-option-content">
-
-                        <span class="payment-option-title">
-                            🅿️ PayPal
-                        </span>
-
-                    </div>
-
-                </label>
-
-
-                <label class="payment-option">
-
-                    <input
-                        type="radio"
-                        name="payment"
-                        value="googlepay">
-
-                    <div class="payment-option-content">
-
-                        <span class="payment-option-title">
-                            G Google Pay
-                        </span>
-
-                    </div>
-
-                </label>
-
-
-                <label class="payment-option">
-
-                    <input
-                        type="radio"
-                        name="payment"
-                        value="applepay">
-
-                    <div class="payment-option-content">
-
-                        <span class="payment-option-title">
-                             Apple Pay
-                        </span>
-
-                    </div>
-
-                </label>
-
-
-                <label class="payment-option">
-
-                    <input
-                        type="radio"
-                        name="payment"
-                        value="arrival">
-
-                    <div class="payment-option-content">
-
-                        <span class="payment-option-title">
-                            💵 Pay on Arrival
-                        </span>
-
-                    </div>
-
-                </label>
-
-            </div>
-
-        </div>
-
-
-        <div class="checkout-section">
-
-            <h3>Order Summary</h3>
-
-            <div
-                id="checkout-summary"
-                class="checkout-summary">
-            </div>
-
-            <div class="checkout-total-row">
-
-                <span>Total</span>
-
-                <span
-                    id="checkout-total"
-                    class="checkout-total">
-                    Rs 0
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <button
-            class="place-order-button"
-            onclick="placeOrder()">
-
-            Place Order
-
-        </button>
-
-        <p class="secure-note">
-            🔒 Your information is kept private.
-        </p>
 
     </div>
-
-</div>
 
 
     <!-- ORDER SUCCESS -->
-    <div id="order-success-overlay" class="checkout-overlay">
+    <div
+        id="order-success-overlay"
+        class="checkout-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Order confirmation">
 
         <div class="checkout-box success-box">
 
@@ -604,7 +638,7 @@
                 Your order has been received.
             </p>
 
-            <button
+            <button type="button"
                 class="shop-button"
                 onclick="closeOrderSuccess()">
 
@@ -637,6 +671,13 @@
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
+    <noscript>
+        <p style="text-align:center; padding:16px;">
+            Please enable JavaScript to use the Hayaa &amp; Grace
+            shopping cart and checkout.
+        </p>
+    </noscript>
 
 </body>
 
