@@ -300,8 +300,17 @@ function placeOrder() {
     const name =
         document.getElementById("customer-name")?.value.trim();
 
-    const phone =
+    const countryCode =
+        document.getElementById("customer-country-code")?.value;
+
+    const nationalPhone =
         document.getElementById("customer-phone")?.value.trim();
+
+    // Keep only digits in the number entered by the customer.
+    const phoneDigits = (nationalPhone || "").replace(/\D/g, "");
+
+    // The order and WhatsApp message use the complete international number.
+    const phone = countryCode + phoneDigits;
 
     const address =
         document.getElementById("customer-address")?.value.trim();
@@ -317,8 +326,19 @@ function placeOrder() {
         return;
     }
 
-    if (!phone) {
-        alert("Please enter your phone number.");
+    if (!countryCode || !nationalPhone || !phoneDigits) {
+        alert("Please select your country code and enter your phone number.");
+        return;
+    }
+
+    if (countryCode === "+230" && phoneDigits.length !== 8) {
+        alert("Mauritius phone numbers must contain 8 digits.");
+        return;
+    }
+
+    if (countryCode !== "+230" &&
+        (phoneDigits.length < 6 || phoneDigits.length > 14)) {
+        alert("Please enter a valid phone number for the selected country.");
         return;
     }
 
