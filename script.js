@@ -337,12 +337,9 @@ function placeOrder() {
 
     const paymentMethod = selectedPayment.value;
 
-    if (paymentMethod !== "arrival") {
+    if (paymentMethod !== "arrival" && paymentMethod !== "juice") {
 
-        alert(
-            "Online payment is not connected yet. " +
-            "Please select Pay on Arrival."
-        );
+        alert("Please choose Pay by Juice or Pay on Arrival.");
 
         return;
     }
@@ -379,9 +376,13 @@ function placeOrder() {
 
         total: total,
 
-        paymentMethod: "Pay on Arrival",
+        paymentMethod: paymentMethod === "juice"
+            ? "Pay by Juice"
+            : "Pay on Arrival",
 
-        status: "Awaiting confirmation",
+        status: paymentMethod === "juice"
+            ? "Awaiting Juice payment confirmation"
+            : "Awaiting confirmation",
 
         date: new Date().toISOString()
 
@@ -433,7 +434,10 @@ function placeOrder() {
 
         "\n\nTOTAL: Rs " + total +
 
-        "\n\nPayment Method: Pay on Arrival" +
+        "\n\nPayment Method: " +
+        (paymentMethod === "juice"
+            ? "Pay by Juice (awaiting payment confirmation)"
+            : "Pay on Arrival") +
 
         "\n\nPlease confirm this order. Thank you! 🌷";
 
@@ -470,7 +474,9 @@ function placeOrder() {
     orderNumberElement.textContent = orderNumber;
 
     paymentStatusElement.textContent =
-        "Payment: Pay on Arrival";
+        paymentMethod === "juice"
+            ? "Payment method: Juice. Your order is awaiting payment confirmation. Please follow the payment instructions agreed with Hayaa & Grace."
+            : "Payment method: Pay on Arrival. Please bring the exact amount payable when receiving your order.";
 
 
     /* OPEN WHATSAPP BEFORE CLEARING CART */
