@@ -1,3 +1,4 @@
+
 let cart = [];
 
 
@@ -16,7 +17,7 @@ function addToCart(name, price) {
     } else {
         cart.push({
             name: name,
-            price: price,
+            price: Number(price),
             quantity: 1
         });
     }
@@ -36,6 +37,11 @@ function updateCart() {
     const cartItems = document.getElementById("cart-items");
     const cartCount = document.getElementById("cart-count");
     const cartTotal = document.getElementById("cart-total");
+
+    if (!cartItems || !cartCount || !cartTotal) {
+        console.error("Cart HTML elements are missing!");
+        return;
+    }
 
     cartItems.innerHTML = "";
 
@@ -62,9 +68,7 @@ function updateCart() {
         item.className = "cart-item";
 
         item.innerHTML = `
-
             <div>
-
                 <div class="cart-item-name">
                     ${product.name}
                 </div>
@@ -79,9 +83,7 @@ function updateCart() {
                         −
                     </button>
 
-                    <span>
-                        ${product.quantity}
-                    </span>
+                    <span>${product.quantity}</span>
 
                     <button onclick="increaseQuantity(${index})">
                         +
@@ -92,17 +94,11 @@ function updateCart() {
                 <button
                     class="remove-button"
                     onclick="removeFromCart(${index})">
-
                     Remove
-
                 </button>
-
             </div>
 
-            <strong>
-                Rs ${itemTotal}
-            </strong>
-
+            <strong>Rs ${itemTotal}</strong>
         `;
 
         cartItems.appendChild(item);
@@ -110,9 +106,8 @@ function updateCart() {
     });
 
     cartCount.textContent = itemCount;
+    cartTotal.textContent = "Rs " + total;
 
-    cartTotal.textContent =
-        "Rs " + total;
 }
 
 
@@ -121,6 +116,8 @@ function updateCart() {
 ========================= */
 
 function increaseQuantity(index) {
+
+    if (!cart[index]) return;
 
     cart[index].quantity++;
 
@@ -135,14 +132,12 @@ function increaseQuantity(index) {
 
 function decreaseQuantity(index) {
 
+    if (!cart[index]) return;
+
     if (cart[index].quantity > 1) {
-
         cart[index].quantity--;
-
     } else {
-
         cart.splice(index, 1);
-
     }
 
     updateCart();
@@ -155,6 +150,8 @@ function decreaseQuantity(index) {
 ========================= */
 
 function removeFromCart(index) {
+
+    if (!cart[index]) return;
 
     cart.splice(index, 1);
 
@@ -169,8 +166,14 @@ function removeFromCart(index) {
 
 function openCart() {
 
-    document.getElementById("cart-overlay").style.display =
-        "block";
+    const overlay = document.getElementById("cart-overlay");
+
+    if (!overlay) {
+        console.error("Cart overlay is missing!");
+        return;
+    }
+
+    overlay.style.display = "block";
 
 }
 
@@ -181,8 +184,11 @@ function openCart() {
 
 function closeCart() {
 
-    document.getElementById("cart-overlay").style.display =
-        "none";
+    const overlay = document.getElementById("cart-overlay");
+
+    if (overlay) {
+        overlay.style.display = "none";
+    }
 
 }
 
@@ -194,19 +200,22 @@ function closeCart() {
 function openCheckout() {
 
     if (cart.length === 0) {
-
         alert("Your cart is empty.");
-
         return;
+    }
 
+    const overlay = document.getElementById("checkout-overlay");
+
+    if (!overlay) {
+        console.error("Checkout overlay is missing!");
+        return;
     }
 
     closeCart();
 
     updateCheckoutSummary();
 
-    document.getElementById("checkout-overlay").style.display =
-        "block";
+    overlay.style.display = "block";
 
 }
 
@@ -217,8 +226,11 @@ function openCheckout() {
 
 function closeCheckout() {
 
-    document.getElementById("checkout-overlay").style.display =
-        "none";
+    const overlay = document.getElementById("checkout-overlay");
+
+    if (overlay) {
+        overlay.style.display = "none";
+    }
 
 }
 
@@ -236,6 +248,7 @@ function updateCheckoutSummary() {
         document.getElementById("checkout-total");
 
     if (!summary || !totalElement) {
+        console.error("Checkout summary elements are missing!");
         return;
     }
 
@@ -250,27 +263,25 @@ function updateCheckoutSummary() {
 
         total += productTotal;
 
-        const item =
-            document.createElement("div");
+        const item = document.createElement("div");
 
         item.className = "checkout-item";
 
-        item.innerHTML = `
-            <span>
-                ${product.name} × ${product.quantity}
-            </span>
+        const productName = document.createElement("span");
+        productName.textContent =
+            product.name + " × " + product.quantity;
 
-            <strong>
-                Rs ${productTotal}
-            </strong>
-        `;
+        const price = document.createElement("strong");
+        price.textContent = "Rs " + productTotal;
+
+        item.appendChild(productName);
+        item.appendChild(price);
 
         summary.appendChild(item);
 
     });
 
-    totalElement.textContent =
-        "Rs " + total;
+    totalElement.textContent = "Rs " + total;
 
 }
 
@@ -282,175 +293,196 @@ function updateCheckoutSummary() {
 function placeOrder() {
 
     if (cart.length === 0) {
-
         alert("Your cart is empty.");
-
         return;
-
     }
 
-
     const name =
-        document.getElementById("customer-name").value.trim();
+        document.getElementById("customer-name")?.value.trim();
 
     const phone =
-        document.getElementById("customer-phone").value.trim();
+        document.getElementById("customer-phone")?.value.trim();
 
     const address =
-        document.getElementById("customer-address").value.trim();
-
+        document.getElementById("customer-address")?.value.trim();
 
     const selectedPayment =
-        document.querySelector(
-            'input[name="payment"]:checked'
-        );
+        document.querySelector('input[name="payment"]:checked');
 
 
     /* CHECK CUSTOMER DETAILS */
 
     if (!name) {
-
         alert("Please enter your name.");
-
         return;
-
     }
 
     if (!phone) {
-
         alert("Please enter your phone number.");
-
         return;
-
     }
 
     if (!address) {
-
         alert("Please enter your delivery address.");
-
         return;
+    }
 
+    if (!selectedPayment) {
+        alert("Please choose a payment method.");
+        return;
     }
 
 
     /* CHECK PAYMENT METHOD */
 
-    if (!selectedPayment) {
-
-        alert("Please choose a payment method.");
-
-        return;
-
-    }
-
-
-    const paymentMethod =
-        selectedPayment.value;
-
-
-    /*
-       ONLINE PAYMENTS ARE NOT CONNECTED YET.
-
-       We don't pretend that a card or PayPal payment
-       has been completed before a real payment provider
-       is connected.
-    */
+    const paymentMethod = selectedPayment.value;
 
     if (paymentMethod !== "arrival") {
 
         alert(
             "Online payment is not connected yet. " +
-            "For testing, please select Pay on Arrival."
+            "Please select Pay on Arrival."
         );
 
         return;
-
     }
 
 
-    /* =========================
-       CALCULATE TOTAL
-    ========================= */
+    /* CALCULATE TOTAL */
 
     let total = 0;
 
     cart.forEach(product => {
-
-        total +=
-            product.price * product.quantity;
-
+        total += product.price * product.quantity;
     });
 
 
-    /* =========================
-       GENERATE ORDER NUMBER
-    ========================= */
+    /* GENERATE ORDER NUMBER */
 
     const orderNumber =
-        "HG-" +
-        Math.floor(
-            1000 + Math.random() * 9000
-        );
+        "HG-" + Date.now().toString().slice(-8);
 
 
-    /* =========================
-       SAVE TEST ORDER LOCALLY
-    ========================= */
+    /* CREATE ORDER */
 
     const order = {
 
         orderNumber: orderNumber,
 
         customer: {
-
             name: name,
-
             phone: phone,
-
             address: address
-
         },
 
-        products: cart,
+        products: cart.map(product => ({ ...product })),
 
         total: total,
 
         paymentMethod: "Pay on Arrival",
 
-        status: "Order received",
+        status: "Awaiting confirmation",
 
         date: new Date().toISOString()
 
     };
 
 
-    /*
-       This saves the order ONLY in this browser.
+    /* SAVE ORDER LOCALLY */
 
-       It does NOT send the order to Hayaa & Grace yet.
-    */
+    try {
 
-    localStorage.setItem(
-        "hayaaGraceLastOrder",
-        JSON.stringify(order)
-    );
+        localStorage.setItem(
+            "hayaaGraceLastOrder",
+            JSON.stringify(order)
+        );
+
+    } catch (error) {
+
+        console.error("Could not save order:", error);
+
+    }
 
 
-    /* =========================
-       SHOW SUCCESS MESSAGE
-    ========================= */
+    /* PREPARE WHATSAPP MESSAGE */
 
-    document.getElementById("order-number").textContent =
-        orderNumber;
+    const message =
 
-    document.getElementById("order-payment-status").textContent =
+        "Assalamu Alaikum! 🌸\n\n" +
+
+        "NEW ORDER FROM HAYAA & GRACE\n\n" +
+
+        "Order Number: " + orderNumber + "\n\n" +
+
+        "CUSTOMER DETAILS\n" +
+
+        "Name: " + name + "\n" +
+
+        "Phone: " + phone + "\n" +
+
+        "Address: " + address + "\n\n" +
+
+        "ORDER DETAILS\n" +
+
+        cart.map(product =>
+            product.name +
+            " × " + product.quantity +
+            " = Rs " +
+            (product.price * product.quantity)
+        ).join("\n") +
+
+        "\n\nTOTAL: Rs " + total +
+
+        "\n\nPayment Method: Pay on Arrival" +
+
+        "\n\nPlease confirm this order. Thank you! 🌷";
+
+
+    /* WHATSAPP NUMBER */
+
+    const phoneNumber = "23058220949";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        phoneNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+
+    /* SHOW SUCCESS MESSAGE */
+
+    const orderNumberElement =
+        document.getElementById("order-number");
+
+    const paymentStatusElement =
+        document.getElementById("order-payment-status");
+
+    const successOverlay =
+        document.getElementById("order-success-overlay");
+
+    if (!orderNumberElement || !paymentStatusElement || !successOverlay) {
+
+        alert("Order confirmation elements are missing in the HTML.");
+        return;
+
+    }
+
+    orderNumberElement.textContent = orderNumber;
+
+    paymentStatusElement.textContent =
         "Payment: Pay on Arrival";
 
 
+    /* OPEN WHATSAPP BEFORE CLEARING CART */
+
+    window.open(whatsappURL, "_blank");
+
+
+    /* SHOW ORDER SUCCESS */
+
     closeCheckout();
 
-    document.getElementById("order-success-overlay").style.display =
-        "block";
+    successOverlay.style.display = "block";
 
 
     /* EMPTY CART */
@@ -468,9 +500,12 @@ function placeOrder() {
 
 function closeOrderSuccess() {
 
-    document.getElementById(
-        "order-success-overlay"
-    ).style.display = "none";
+    const overlay =
+        document.getElementById("order-success-overlay");
+
+    if (overlay) {
+        overlay.style.display = "none";
+    }
 
 }
 
@@ -489,61 +524,42 @@ function checkoutWhatsApp() {
 
     }
 
-
-    let message =
-        "Assalamu Alaikum! 🌸%0A%0A" +
-        "I would like to order from Hayaa & Grace:%0A%0A";
-
-
     let total = 0;
 
+    const message =
 
-    cart.forEach(product => {
+        "Assalamu Alaikum! 🌸\n\n" +
 
-        const productTotal =
-            product.price * product.quantity;
+        "I would like to order from Hayaa & Grace:\n\n" +
 
-        total += productTotal;
+        cart.map(product => {
 
+            const productTotal =
+                product.price * product.quantity;
 
-        message +=
-            "• " +
-            product.name +
-            " × " +
-            product.quantity +
-            " = Rs " +
-            productTotal +
-            "%0A";
+            total += productTotal;
 
-    });
+            return (
+                product.name +
+                " × " + product.quantity +
+                " = Rs " + productTotal
+            );
 
+        }).join("\n") +
 
-    message +=
-        "%0A*Total: Rs " +
-        total +
-        "*%0A%0A" +
-        "Please let me know the delivery details. Thank you! 🌷";
+        "\n\nTotal: Rs " + total +
+
+        "\n\nPlease let me know the delivery details. Thank you! 🌷";
 
 
-    /*
-       WhatsApp number
-       Mauritius country code = 230
-    */
-
-    const phoneNumber =
-        "23058220949";
-
+    const phoneNumber = "23058220949";
 
     const whatsappURL =
         "https://wa.me/" +
         phoneNumber +
         "?text=" +
-        message;
+        encodeURIComponent(message);
 
-
-    window.open(
-        whatsappURL,
-        "_blank"
-    );
+    window.open(whatsappURL, "_blank");
 
 }
