@@ -840,3 +840,13 @@ footer p {
     }
 
 }
+/* Product photos and choices */
+.product-image { height: 340px; background: #f6f3ef; }
+.product-image img, .hero-design img { width:100%; height:100%; object-fit:contain; display:block; }
+.hero-design { overflow:hidden; background:#fffdf9; }
+.product-options { display:grid; gap:10px; margin-top:15px; font:14px Arial,sans-serif; }
+.product-options label { display:grid; gap:6px; }
+.product-options select { width:100%; padding:10px; border:1px solid #ddd2c8; border-radius:8px; background:white; color:#3d332d; font:inherit; }
+.product-options small { color:#756a63; line-height:1.5; }
+.success-box { text-align:center; }
+.success-box p { margin:12px 0; }
