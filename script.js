@@ -409,22 +409,6 @@ function placeOrder() {
     };
 
 
-    /* SAVE ORDER LOCALLY */
-
-    try {
-
-        localStorage.setItem(
-            "hayaaGraceLastOrder",
-            JSON.stringify(order)
-        );
-
-    } catch (error) {
-
-        console.error("Could not save order:", error);
-
-    }
-
-
     /* PREPARE WHATSAPP MESSAGE */
 
     const message =
@@ -495,8 +479,8 @@ function placeOrder() {
 
     paymentStatusElement.textContent =
         paymentMethod === "juice"
-            ? "Payment method: Juice. Your order is awaiting payment confirmation. Please follow the payment instructions agreed with Hayaa & Grace."
-            : "Payment method: Pay on Arrival. Please bring the exact amount payable when receiving your order.";
+            ? "Send the pre-filled WhatsApp message to request Juice payment instructions. Your order is not confirmed yet."
+            : "Send the pre-filled WhatsApp message to request confirmation. Please prepare the exact amount payable.";
 
 
     /* OPEN WHATSAPP BEFORE CLEARING CART */
@@ -513,8 +497,7 @@ function placeOrder() {
 
     /* EMPTY CART */
 
-    cart = [];
-
+    // Keep the cart until the customer has sent the message.
     updateCart();
 
 }
@@ -588,4 +571,10 @@ function checkoutWhatsApp() {
 
     window.open(whatsappURL, "_blank");
 
+}
+function addSelectedProduct(button, name, price) {
+ const card = button.closest('.product-card');
+ const colour = card.querySelector('.product-colour').value;
+ const fabric = card.querySelector('.product-fabric')?.value;
+ addToCart(name + ' - ' + colour + (fabric ? ' - ' + fabric : ''), price);
 }
